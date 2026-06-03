@@ -1,0 +1,809 @@
+/* ============================================================
+   Mario's Place Barber Shop — styles.css
+   ============================================================ */
+
+/* ── CSS VARIABLES ── */
+:root {
+  --cream: #f5efe3;
+  --parchment: #ede3cd;
+  --red: #c0272d;
+  --red-dark: #8b1a1e;
+  --green: #1a4a2e;
+  --green-mid: #2c6e44;
+  --gold: #c9962a;
+  --gold-light: #e8b84b;
+  --charcoal: #1c1c1c;
+  --ink: #2e2a22;
+}
+
+/* ── RESET ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.5;
+}
+
+/* ── ITALIAN FLAG BAR ── */
+.flag-bar {
+  display: flex;
+  height: 6px;
+  width: 100%;
+}
+.flag-bar span { flex: 1; }
+.flag-bar .f1 { background: var(--green); }
+.flag-bar .f2 { background: #fff; }
+.flag-bar .f3 { background: var(--red); }
+
+/* ── NAVIGATION ── */
+nav {
+  background: var(--charcoal);
+  padding: 1.1rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--gold);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.nav-logo em {
+  font-style: italic;
+  color: #fff;
+  font-size: 0.8em;
+  display: block;
+  letter-spacing: 0.18em;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  margin-top: -2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--parchment);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  padding: 0.9rem 2.2rem;
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+}
+
+.nav-phone {
+  font-size: 0.72rem;
+  padding: 0.65rem 1.4rem;
+}
+
+.btn-outline {
+  border: 1px solid rgba(245, 239, 227, 0.4);
+  color: var(--parchment);
+  padding: 0.9rem 2.2rem;
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  background: var(--charcoal);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 40px,
+    rgba(192, 39, 45, 0.07) 40px,
+    rgba(192, 39, 45, 0.07) 80px,
+    transparent 80px,
+    transparent 120px,
+    rgba(255, 255, 255, 0.03) 120px,
+    rgba(255, 255, 255, 0.03) 160px
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 0.35rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 6vw, 5.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.0;
+  margin-bottom: 0.3rem;
+}
+.hero h1 .place {
+  color: var(--gold-light);
+  font-style: italic;
+}
+.hero h1 .shop-line {
+  display: block;
+  font-size: 0.45em;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-style: normal;
+  font-weight: 700;
+  margin-top: 0.2em;
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  color: rgba(245, 239, 227, 0.75);
+  margin: 1.5rem 0 2.5rem;
+  line-height: 1.7;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ── BARBER POLE ── */
+.hero-pole {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pole-wrap {
+  position: relative;
+  width: 220px;
+  height: 380px;
+}
+
+.pole-body {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 90px;
+  height: 300px;
+  border-radius: 45px;
+  overflow: hidden;
+  position: absolute; /* ensure clipping context for the stripe child */
+  border: 4px solid rgba(201, 150, 42, 0.6);
+  box-shadow: 0 0 60px rgba(201, 150, 42, 0.2), inset 0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+.pole-stripe {
+  /*
+   * Diagonal stripes at 45deg, flowing downward.
+   *
+   * For a seamless loop we need the translateY step to equal exactly one
+   * full tile of the repeating pattern. With a 45-degree gradient the CSS
+   * tile size is stripe-width * sqrt(2). We use 30px stripes so each colour
+   * band is 30px wide along the gradient axis, giving a tile of ~42.4px.
+   * We round to 42px and move by that amount each cycle.
+   *
+   * The element is made extra-tall (pole height + several tiles) so the
+   * bottom edge never becomes visible during the translation.
+   */
+  position: absolute;
+  top: -60px;          /* start a little above so tiles are visible from frame 0 */
+  left: -60px;         /* overhang sides so diagonal cuts don't show gaps */
+  width: calc(100% + 120px);
+  height: 700px;
+  background: repeating-linear-gradient(
+    -45deg,            /* negative = stripes run top-left to bottom-right */
+    var(--red)  0px,
+    var(--red)  30px,
+    #fff        30px,
+    #fff        60px,
+    #1c6b8a     60px,
+    #1c6b8a     90px
+  );
+  animation: poleSpin 2.2s linear infinite;
+  will-change: transform;
+}
+
+@keyframes poleSpin {
+  /* Move DOWN by one full tile (90px * sqrt(2) ≈ 127px).
+     Because the gradient repeats every 127px along the scroll axis,
+     the end frame is visually identical to the start frame — no skip. */
+  from { transform: translateY(0); }
+  to   { transform: translateY(127px); }
+}
+
+.pole-cap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 22px;
+  background: var(--gold);
+  border-radius: 4px;
+  border: 2px solid #a07820;
+}
+.pole-cap.top { top: calc(50% - 150px - 22px); }
+.pole-cap.bot { top: calc(50% + 150px); }
+
+/* ── HERO ANIMATION ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-text { animation: fadeUp 0.8s ease both; }
+.hero-pole  { animation: fadeUp 0.8s 0.3s ease both; }
+
+/* ── ABOUT ── */
+.about {
+  background: var(--green);
+  position: relative;
+  overflow: hidden;
+}
+.about::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 150, 42, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.about-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.about h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 1.8rem;
+}
+.about h2 em { color: var(--gold-light); font-style: italic; }
+
+.about p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: rgba(245, 239, 227, 0.85);
+  line-height: 1.85;
+  margin-bottom: 1.2rem;
+}
+
+.about-quote {
+  font-style: italic;
+  color: rgba(245, 239, 227, 0.6) !important;
+  font-size: 1.1rem !important;
+}
+
+/* ── PERKS ── */
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.4rem 1.6rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--gold);
+  transition: background 0.2s;
+}
+.perk:hover { background: rgba(255, 255, 255, 0.1); }
+
+.perk-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.perk-text strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin-bottom: 0.3rem;
+}
+.perk-text span {
+  font-size: 0.88rem;
+  color: rgba(245, 239, 227, 0.7);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── SHARED SECTION STYLES ── */
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.8rem;
+}
+.section-label--green { color: var(--green); }
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--charcoal);
+  line-height: 1.2;
+}
+.section-header h2 em  { color: var(--green-mid); font-style: italic; }
+.h2--dark              { color: var(--charcoal) !important; }
+
+/* ── SERVICES ── */
+.services {
+  background: var(--cream);
+  padding: 6rem 3rem;
+}
+
+.services-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.service-card {
+  background: var(--charcoal);
+  padding: 2.8rem 2.2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s;
+  cursor: default;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.service-card:hover { transform: translateY(-4px); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  color: #fff;
+  margin-bottom: 0.6rem;
+}
+
+.service-card p {
+  font-size: 0.88rem;
+  color: rgba(245, 239, 227, 0.6);
+  line-height: 1.6;
+}
+
+/* ── TEAM ── */
+.team {
+  background: var(--parchment);
+  padding: 6rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.team::before {
+  content: '"';
+  font-family: 'Playfair Display', serif;
+  font-size: 30rem;
+  color: rgba(26, 74, 46, 0.05);
+  position: absolute;
+  top: -4rem; right: -2rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.team-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.team-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: #fff;
+  border-top: 4px solid var(--green);
+  box-shadow: 0 4px 24px rgba(26, 74, 46, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(26, 74, 46, 0.15);
+}
+
+.team-initials {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--gold-light);
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  border: 3px solid var(--gold);
+}
+
+.team-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--charcoal);
+  margin-bottom: 0.3rem;
+}
+
+.role {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 500;
+}
+
+/* ── REVIEWS ── */
+.reviews {
+  background: var(--charcoal);
+  padding: 6rem 3rem;
+}
+.reviews .section-header h2 { color: #fff; }
+.reviews .section-label     { color: var(--gold); }
+
+.reviews-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.review-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(201, 150, 42, 0.2);
+  padding: 2rem;
+  transition: background 0.2s;
+}
+.review-card:hover { background: rgba(255, 255, 255, 0.08); }
+
+.stars {
+  color: var(--gold);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.review-card blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: rgba(245, 239, 227, 0.85);
+  line-height: 1.75;
+  margin-bottom: 1.2rem;
+}
+
+.review-author {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── INFO / HOURS ── */
+.info {
+  background: var(--green);
+  padding: 6rem 3rem;
+}
+
+.info-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+}
+
+.info-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(201, 150, 42, 0.3);
+  padding-bottom: 0.8rem;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.9rem;
+}
+.hours-row .day  { color: rgba(245, 239, 227, 0.7); }
+.hours-row .time { color: #fff; font-weight: 500; }
+.hours-row--closed .time  { color: var(--red); }
+.hours-row--special .time { color: var(--gold-light); }
+
+.info-block p {
+  color: rgba(245, 239, 227, 0.8);
+  line-height: 1.8;
+  font-size: 0.9rem;
+}
+.info-block p strong {
+  color: #fff;
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+}
+
+.info-phone {
+  margin-top: 1rem;
+}
+.info-phone a {
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.info-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+  transition: color 0.2s;
+}
+.info-link:hover { color: #fff; }
+
+/* ── BADGE LIST ── */
+.badge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.88rem;
+  color: rgba(245, 239, 227, 0.8);
+}
+
+.badge-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #111;
+  padding: 2.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px solid var(--gold);
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+.footer-logo small {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: rgba(245, 239, 227, 0.4);
+  text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  margin-top: 2px;
+}
+
+.footer-center {
+  font-size: 0.78rem;
+  color: rgba(245, 239, 227, 0.3);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+.footer-copy {
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-btn {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(201, 150, 42, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+.social-btn:hover {
+  background: rgba(201, 150, 42, 0.15);
+  border-color: var(--gold);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav {
+    padding: 1rem 1rem;
+    gap: 0.75rem;
+  }
+  .nav-links { display: none; }
+
+  .nav-phone {
+    white-space: nowrap;
+    font-size: 0.7rem;
+    padding: 0.6rem 0.9rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+    padding: 3rem 1.5rem;
+  }
+  .hero-ctas { justify-content: center; }
+  .hero-pole  { display: none; }
+
+  .about-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+
+  .services        { padding: 4rem 1.5rem; }
+  .services-grid   { grid-template-columns: 1fr; }
+
+  .team       { padding: 4rem 1.5rem; }
+  .team-grid  { grid-template-columns: 1fr; }
+
+  .reviews       { padding: 4rem 1.5rem; }
+  .reviews-grid  { grid-template-columns: 1fr; }
+
+  .info       { padding: 4rem 1.5rem; }
+  .info-inner { grid-template-columns: 1fr; gap: 2rem; }
+
+  footer {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+}
